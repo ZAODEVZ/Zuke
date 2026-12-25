@@ -27,6 +27,13 @@ test.describe('smoke', () => {
     expect(response.status()).toBe(body.ok ? 200 : 503);
   });
 
+  test('a signed-out visitor who opens /admin lands on /admin/login', async ({ page }) => {
+    const response = await page.goto('/admin');
+    expect(response?.status()).toBe(200);
+    expect(new URL(page.url()).pathname).toBe('/admin/login');
+    await expect(page.getByRole('heading', { name: 'Zuke Admin' })).toBeVisible();
+  });
+
   test('a nonexistent route 404s cleanly', async ({ page }) => {
     const response = await page.goto('/this-route-does-not-exist');
     expect(response?.status()).toBe(404);
